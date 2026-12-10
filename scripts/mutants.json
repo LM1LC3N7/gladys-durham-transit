@@ -142,5 +142,11 @@
     "file": "src/api/realtime.js",
     "from": "?? seen?.route ?? (stopTime.routeId || '');",
     "to": "?? seen?.route ?? '';"
+  },
+  {
+    "name": "the localized title is read as a plain text",
+    "file": "src/widgets/index.js",
+    "from": "name !== null && typeof name === 'object'",
+    "to": "false"
   }
 ]
