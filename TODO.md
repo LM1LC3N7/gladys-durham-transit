@@ -92,3 +92,7 @@
 - Watch `alerts.pb`: if it moves again, bring the PULSE lines device back.
 - Route 850 is in the TripUpdates but not in the static GTFS of 2026-12-10
   (shown by its id): check the next GTFS.
+
+## Next patch
+
+Next patch: status credit uses the straight apostrophe of the licence text (Durham's).
