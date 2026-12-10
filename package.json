@@ -1,6 +1,6 @@
 {
   "name": "gladys-durham-transit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Gladys Assistant external integration for Durham Region Transit (DRT, Ontario): next bus departures in real time. Unofficial.",
   "type": "module",
