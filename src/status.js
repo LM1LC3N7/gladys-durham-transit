@@ -24,6 +24,12 @@ import { NETWORK } from './network.js';
 const BIKE_SHARE = NETWORK.bike?.name ?? '';
 const KEY = NETWORK.realtime?.keyLabel;
 
+/** The credit of the Region's Open Data Licence, said wherever its data is shown. */
+const CREDIT = {
+  en: ' Contains public sector information made available under The Regional Municipality of Durham’s Open Data Licence.',
+  fr: ' Contient des renseignements du secteur public rendus accessibles sous la Licence de données ouvertes de la Municipalité régionale de Durham.',
+};
+
 /** The kind of a discovered device, from its external id (`…:<type>:<id>`). */
 function kindOf(device) {
   for (const type of [STOP_TYPE, BIKE_TYPE, LINES_TYPE]) {
@@ -177,8 +183,8 @@ export function describeStatus(gladys, config) {
   return {
     connected: true,
     message: {
-      en: `Connected. Watching ${what.en}${quota.en}${keyHint.en}${houseHint.en}`,
-      fr: `Connecté. Surveille ${what.fr}${quota.fr}${keyHint.fr}${houseHint.fr}`,
+      en: `Connected. Watching ${what.en}${quota.en}${keyHint.en}${houseHint.en}${CREDIT.en}`,
+      fr: `Connecté. Surveille ${what.fr}${quota.fr}${keyHint.fr}${houseHint.fr}${CREDIT.fr}`,
     },
   };
 }

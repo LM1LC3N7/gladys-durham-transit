@@ -299,3 +299,51 @@ test('the feed is never read again under 30 s, the minimum interval included', a
   await getTripUpdates(fast, { now: NOW_MS + 30_000, mono: 30_000 });
   assert.equal(calls.length, 2);
 });
+
+test('a stop of merged ids shows the departures the feed publishes under its bare code', async () => {
+  // Static GTFS: 1591_merged_94440 and 1591_merged_94451; real-time feed: "1591".
+  const merged = normalizeConfig({ stops: '1591' });
+  stubFetch({
+    [FEED]: encodeFeed({
+      timestamp: NOW,
+      entities: [
+        {
+          tripUpdate: {
+            trip: { tripId: 'kingston', routeId: '900' },
+            stopTimeUpdates: [{ stopId: '1591', arrival: { time: NOW + 240 } }],
+          },
+        },
+      ],
+    }),
+  });
+  const board = await fetchDepartures(merged, merged.watched.stops[0], {
+    now: NOW_MS,
+    mono: NOW_MS,
+  });
+  assert.deepEqual(
+    board.map((departure) => [departure.tripId, departure.route, departure.minutes]),
+    [['kingston', '900', 4]],
+  );
+});
+
+test('a route missing from the static table shows by its number, and its filter works', () => {
+  const feedOf = {
+    stopTimes: [
+      {
+        stopId: '2595',
+        routeId: '850',
+        tripId: 'odd',
+        tripScheduleRelationship: 0,
+        scheduleRelationship: 0,
+        arrival: { time: NOW + 300 },
+      },
+    ],
+  };
+  for (const routes of [[], ['850']]) {
+    const board = departuresFromFeed(feedOf, { id: '2595', routes }, NOW);
+    assert.deepEqual(
+      board.map((departure) => departure.route),
+      ['850'],
+    );
+  }
+});

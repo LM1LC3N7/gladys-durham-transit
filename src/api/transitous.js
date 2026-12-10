@@ -110,8 +110,8 @@ export function tidyHeadsign(headsign, route) {
       .replace(/\b(Nw|Ne|Sw|Se)\b/g, (quadrant) => quadrant.toUpperCase());
   }
   value = value.replace(/^to\s+/i, '').trim();
-  // A network may write its headsigns its own way (MiWay in its sister integration: "N Bristol To
-  // Meadowvale", read "Meadowvale (N)").
+  // A network may write its headsigns its own way (a sister integration reads "N Bristol To
+  // Meadowvale" as "Meadowvale (N)"): its `tidyHeadsign` hook.
   if (NETWORK.tidyHeadsign) value = NETWORK.tidyHeadsign(value);
   return value || String(headsign ?? '').trim();
 }

@@ -394,7 +394,7 @@ export function departuresFromFeed(feed, stop, nowSeconds) {
     if (!event?.time) continue;
     if (event.time < nowSeconds - DEPARTED_GRACE_SECONDS) continue;
     const seen = trips?.get(stopTime.tripId);
-    const route = routeLabel(stopTime.routeId) ?? seen?.route ?? '';
+    const route = routeLabel(stopTime.routeId) ?? seen?.route ?? (stopTime.routeId || '');
     if (!route && !missingRouteReported) {
       missingRouteReported = true;
       logger.warn('The real-time feed names no route for some trips: they show without a route.');

@@ -57,7 +57,7 @@ updating that file.
 
 - **Buses**: the DRT real-time predictions (GTFS-Realtime, open, no key),
   read once a minute for all your stops at once. The integration never reads
-  them more often than every 30 seconds.
+  them more often than every 30 seconds in normal running (a restart, or saving a changed setting, reads once at once).
 - **Directions and stop descriptions**: Transitous, a free community
   service, asked about once a day per stop (a restart of the integration
   asks again).

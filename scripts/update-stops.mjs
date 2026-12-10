@@ -166,6 +166,9 @@ export function buildStops(rows, stopName, scheduleOnly = new Set()) {
     const station = group.find((row) => row.location_type === '1');
     const main = station ?? group[0];
     const ids = new Set(group.map((row) => row.stop_id));
+    // Durham's static GTFS splits some stops into "<code>_merged_<n>" ids, but
+    // its real-time feed publishes them under the bare code: accept both.
+    if ([...ids].some((id) => id.startsWith(`${code}_merged_`))) ids.add(code);
     if (station) {
       for (const child of children.get(station.stop_id) ?? []) ids.add(child);
     }

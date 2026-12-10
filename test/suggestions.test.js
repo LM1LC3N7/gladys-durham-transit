@@ -145,7 +145,10 @@ test('status: once everything is added, what is watched (no quota to count)', as
   gladys.devices = buildDiscoveredDevices(gladys, config);
 
   const status = describeStatus(gladys, config);
-  assert.equal(status.message.en, 'Connected. Watching 1 stop.');
+  assert.match(status.message.en, /^Connected\. Watching 1 stop\./);
+  // The Open Data Licence credit rides with the data it covers.
+  assert.match(status.message.en, /Open Data Licence\.$/);
+  assert.match(status.message.fr, /Licence de données ouvertes/);
 });
 
 test('status: the open feed never waits for a key', () => {

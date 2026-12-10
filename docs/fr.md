@@ -61,7 +61,7 @@ lignes. Ils viendront si la Région remet ce fichier à jour.
 
 - **Bus** : les prédictions temps réel DRT (GTFS-Realtime, ouvertes, sans
   clé), lues une fois par minute pour tous vos arrêts d’un coup.
-  L’intégration ne les lit jamais plus d’une fois toutes les 30 secondes.
+  En régime normal, l’intégration ne les lit pas plus d’une fois toutes les 30 secondes (un redémarrage ou l’enregistrement d’un réglage modifié déclenche une lecture immédiate).
 - **Directions et descriptions des arrêts** : Transitous, un service
   communautaire gratuit, interrogé environ une fois par jour et par arrêt (un
   redémarrage de l’intégration redemande).

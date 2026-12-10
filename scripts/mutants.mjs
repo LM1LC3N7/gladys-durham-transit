@@ -52,7 +52,7 @@ function run(dir) {
 
 let survivors = 0;
 let baselineRed = false;
-const base = mkdtempSync(join(tmpdir(), 'mississauga-transit-mutants-'));
+const base = mkdtempSync(join(tmpdir(), 'durham-transit-mutants-'));
 try {
   // The unmutated copy first: a suite already red would mark every mutant
   // "killed".

@@ -130,5 +130,17 @@
     "file": "src/config.js",
     "from": "lines: config.watch_lines && NETWORK.lines.length > 0,",
     "to": "lines: config.watch_lines,"
+  },
+  {
+    "name": "the bare code of merged stops is not accepted",
+    "file": "scripts/update-stops.mjs",
+    "from": "if ([...ids].some((id) => id.startsWith(`${code}_merged_`))) ids.add(code);",
+    "to": "if (false) ids.add(code);"
+  },
+  {
+    "name": "a route unknown to the table shows empty",
+    "file": "src/api/realtime.js",
+    "from": "?? seen?.route ?? (stopTime.routeId || '');",
+    "to": "?? seen?.route ?? '';"
   }
 ]

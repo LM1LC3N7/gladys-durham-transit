@@ -4,6 +4,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
 import {
   fold,
@@ -36,8 +37,9 @@ test('a stop code gives its name, its position and its GTFS stop_ids', () => {
   assert.equal(stopByCode('01695'), null);
   assert.equal(stopByCode('169a'), null);
   // A code of merged stop_ids ("1591_merged_94440", "1591_merged_94451")
-  // is one stop with both ids.
-  assert.deepEqual(stopByCode('1591').ids, ['1591_merged_94440', '1591_merged_94451']);
+  // is one stop with both ids, and the bare code the real-time feed uses.
+  assert.deepEqual(stopByCode('1591').ids, ['1591_merged_94440', '1591_merged_94451', '1591']);
+  assert.deepEqual(stopByCode('1591').query, ['1591_merged_94440', '1591_merged_94451']);
   assert.equal(stopByCode('00000'), null);
 });
 
@@ -175,4 +177,27 @@ test('the Region of Durham Open Data Licence travels with the data and every tex
     assert.equal(JSON.parse(read(path)).terms, url, `${path} lacks the terms field`);
   }
   assert.ok(read('scripts/update-stops.mjs').includes('NETWORK.gtfs.termsUrl'));
+});
+
+test('the real table accepts the bare code of every stop whose ids are merged', () => {
+  const table = JSON.parse(readFileSync(new URL('../gtfs/stops.json', import.meta.url), 'utf8'));
+  let merged = 0;
+  for (const [code, , , , ids] of table.stops) {
+    if (!ids.some((id) => id.startsWith(`${code}_merged_`))) continue;
+    merged += 1;
+    assert.ok(ids.includes(code), `stop ${code}: the feed's bare stop_id is not in ids`);
+  }
+  assert.ok(merged >= 11);
+});
+
+test('buildStops adds the bare code next to the "<code>_merged_<n>" ids', () => {
+  const rows = [
+    { stop_id: '1591_merged_1', stop_code: '1591', stop_name: 'A', stop_lat: '1', stop_lon: '2' },
+    { stop_id: '1591_merged_2', stop_code: '1591', stop_name: 'A', stop_lat: '1', stop_lon: '2' },
+    { stop_id: '1695', stop_code: '1695', stop_name: 'B', stop_lat: '1', stop_lon: '2' },
+  ];
+  const [merged, plain] = buildStops(rows, (row) => row.stop_name);
+  assert.deepEqual(merged[4], ['1591_merged_1', '1591_merged_2', '1591']);
+  assert.deepEqual(merged[5], ['1591_merged_1', '1591_merged_2']);
+  assert.deepEqual(plain[4], ['1695']);
 });

@@ -5,7 +5,7 @@
 // Everything that names the operator, its feeds or its lines lives here, so
 // the rest of the code reads "the network", "the bike share", "the lines" —
 // and the sister integrations (TransLink, OC Transpo, RTC Québec, TTC,
-// Calgary Transit, ETS Edmonton, YRT, MiWay) differ from this one by this
+// Calgary Transit, ETS Edmonton, YRT, Mississauga) differ from this one by this
 // file, their gtfs/ folder and their texts, not by their logic.
 // -----------------------------------------------------------------------------
 

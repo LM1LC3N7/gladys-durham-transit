@@ -219,7 +219,7 @@ test('an oversized feed is refused, not decoded', async () => {
 // --- /data ---------------------------------------------------------------------
 
 async function dataDir(t) {
-  const dir = await mkdtemp(join(tmpdir(), 'miway-pauses-'));
+  const dir = await mkdtemp(join(tmpdir(), 'durham-pauses-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   setDataDir(dir);
   return dir;
@@ -276,7 +276,7 @@ test('/data unreadable, truncated, a folder or too big: no pause, no crash, read
   await resetPauseStore();
 
   // A folder in its place (EISDIR).
-  const other = await mkdtemp(join(tmpdir(), 'miway-pauses-dir-'));
+  const other = await mkdtemp(join(tmpdir(), 'durham-pauses-dir-'));
   t.after(() => rm(other, { recursive: true, force: true }));
   await mkdir(join(other, 'pauses.json'));
   setDataDir(other);

@@ -76,7 +76,7 @@ export function stopByCode(code) {
   const found = byCode.get(value);
   if (found) return found;
   // A code typed without its leading zeros ("477" for a network of four-digit
-  // codes such as MiWay's 0477; DRT sets no padding).
+  // codes such as 0477; DRT sets no padding).
   const digits = NETWORK.stopCodeDigits;
   if (digits && /^\d+$/.test(value) && value.length < digits) {
     return byCode.get(value.padStart(digits, '0')) ?? null;

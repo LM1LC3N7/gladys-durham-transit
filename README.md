@@ -51,7 +51,7 @@ Requires Gladys **5.3.0** or later.
   padded.
 - **Departures**: the DRT GTFS-Realtime TripUpdates
   (`drtonline.durhamregiontransit.com/gtfsrealtime/TripUpdates`, open, no
-  key), read once a minute for every watched stop at once (never under 30 s).
+  key), read once a minute for every watched stop at once (never under 30 s in normal running).
   Same stop, trip and route ids as the static GTFS.
 - **Directions and stop descriptions**: [Transitous](https://transitous.org/sources/).
 - **Politeness**: a User-Agent naming the integration, one read of the feed

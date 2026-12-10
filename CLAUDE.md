@@ -111,8 +111,9 @@ cards.
   Durham Open Data Licence). Checked on the GTFS read 2026-12-10 (calendars
   2026-11-30 to 2027-01-03: the Region republishes it for each board period):
   1,924 rows, 1,913 stop codes of two to five digits equal to their stop_id,
-  except 22 `<code>_merged_<n>` stop_ids grouped under their code (1591,
-  1593…). No station rows (`location_type` 0 everywhere). Names in mixed case,
+  except 22 `<code>_merged_<n>` stop_ids grouped under their code (11 codes:
+  1591, 1593…); the real-time feed publishes those stops under the bare code,
+  so `update-stops` adds the code to `ids` next to the two `_merged_` ids. No station rows (`location_type` 0 everywhere). Names in mixed case,
   some with a double space ("Bayly @ Pickering Station"), folded.
 - **Routes**: `route_id` equals the short name ("917", "900", "N1"); PULSE
   routes are 900, 901, 915 and 916 (long name "PULSE 900").
@@ -120,9 +121,10 @@ cards.
   keyless, `application/x-google-protobuf`, about 170 KB at 20:37 local, no
   Last-Modified; header timestamp 15 to 20 s behind the request, moving at
   least every 2 minutes (01:37:28 then 01:39:28 UTC on 2026-12-10). Same
-  stop_ids, trip_ids and route_ids as the static GTFS (2026-12-10: 5,345 of
-  5,345 stop time updates matched; route 850, 3 updates, is not in the static
-  GTFS: shown by its id). VehiclePositions exists, unused. Unknown paths answer
+  stop_ids, trip_ids and route_ids as the static GTFS (2026-12-10: every stop
+  time update matches an `ids` entry once the bare code of the 11 `_merged_`
+  codes is accepted, 88 updates of 5,078 otherwise; route 850, 3 updates, all
+  cancelled trips, is not in the static GTFS: shown by its id). VehiclePositions exists, unused. Unknown paths answer
   403 (Azure Application Gateway).
 - **Alerts**: `maps.durham.ca/OpenDataGTFS/alerts.pb`, listed on the portal
   ("GTFS-RT Service Alerts"), 295 bytes, Last-Modified 2023-08-29, one alert

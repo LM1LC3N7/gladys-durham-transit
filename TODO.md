@@ -50,7 +50,8 @@
   (device prefix "DRT – ", texts), as riders know it.
 - **Stop codes** of two to five digits, no padding (`stopCodeDigits` unset):
   "01695" is not 1695. The 22 `<code>_merged_<n>` stop_ids are grouped under
-  their code by `update-stops` (one device, both ids).
+  their code by `update-stops` (one device, both ids, plus the bare code: the
+  real-time feed uses it, Transitous is asked with the `_merged_` ids).
 - **Stop names**: the double spaces of the feed are folded
   (`NETWORK.gtfs.stopName`).
 - **Headsigns**: kept as written (no `tidyHeadsign`).
@@ -85,9 +86,9 @@
 ## Next
 
 - Mutants: run `node scripts/mutants.mjs` after a change of a guard (list in
-  `scripts/mutants.json`: the MiWay padding, canonical code, headsign and
-  alert-title mutants dropped, two added: double spaces, lines without
-  lines).
+  `scripts/mutants.json`: the sister-network padding, canonical code,
+  headsign and alert-title mutants dropped; added: double spaces, lines
+  without lines, bare code of the `_merged_` stops).
 - Watch `alerts.pb`: if it moves again, bring the PULSE lines device back.
 - Route 850 is in the TripUpdates but not in the static GTFS of 2026-12-10
   (shown by its id): check the next GTFS.
