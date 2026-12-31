@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-31
+
 ### Fixed
 
 - The lines and directions given with a stop, by the stop search and in the suggestions, could be missing
@@ -71,7 +73,8 @@ the notes of the version's GitHub Release.
   configuration read again on `connected` until Gladys answers.
 - No line status: the DRT service alerts file has not changed since 2023.
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/LM1LC3N7/gladys-durham-transit/releases/tag/v0.1.1
