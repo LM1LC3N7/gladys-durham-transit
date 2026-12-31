@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-31
+
 ### Fixed
 
 - 14 stops that DRT numbers anew inside each timetable (Kingston at Salem, Harwood and Westney,
@@ -60,6 +62,7 @@ the notes of the version's GitHub Release.
   configuration read again on `connected` until Gladys answers.
 - No line status: the DRT service alerts file has not changed since 2023.
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/LM1LC3N7/gladys-durham-transit/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/LM1LC3N7/gladys-durham-transit/releases/tag/v0.1.1
