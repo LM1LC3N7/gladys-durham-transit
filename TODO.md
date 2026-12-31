@@ -2,6 +2,12 @@
 
 ## Decisions
 
+- **"Departure approaching" (2026-12-31)**: `src/scenes/triggers.js` follows a
+  passage: one run, its calls less than 10 minutes apart when the code covers
+  several stops. The memory is lost at a restart. An event Gladys refuses is not
+  sent again. The recorded feed (2026-12-31) numbers every call
+  (`stop_sequence`), always the same way. The `_merged_` stop ids of the table
+  answer 404 at Transitous (2026-12-31): the stop table is to be regenerated and checked.
 - **Version 0.1.0** set by hand in package.json, the lock, the manifest and
   `docker_image` (first release; the Release workflow takes over after).
 - **Base**: gladys-mississauga-transit (published, reviewed APPROVED at lot
