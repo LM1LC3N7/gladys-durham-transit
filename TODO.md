@@ -2,6 +2,11 @@
 
 ## Decisions
 
+- **Outage** (2026-12-31, from gladys-edmonton-transit): 3 failed reads in a row
+  and 170 s since the first; the approaches are forgotten after 5 min of
+  failures. The pauses of `src/api/http.js` (1, 2, 4… min after a 429 or a 5xx)
+  make a failure of 4 min last about 7 min here: some thresholds are still lost
+  then.
 - **"Departure approaching" (2026-12-31)**: `src/scenes/triggers.js` follows a
   passage: one run, its calls less than 10 minutes apart when the code covers
   several stops. The memory is lost at a restart. An event Gladys refuses is not
@@ -16,8 +21,8 @@
 - **Base**: gladys-mississauga-transit (published, reviewed APPROVED at lot
   30, r1 corrections in: monotonic age of the readings, line message bounded
   to 500 characters, headsign to 200), copied whole: `src/app.js` tested
-  outside `index.js`, `src/devices/outage.js` (outage after 3 failures or
-  5 minutes, never frozen values), growing pause per source after 429/5xx
+  outside `index.js`, `src/devices/outage.js` (outage,
+  never frozen values), growing pause per source after 429/5xx
   (`Retry-After` kept), bounded bodies, monotonic clock, category
   `transport`. Only `src/network.js`, `gtfs/`, the texts, the tests'
   landmarks and the removal of the lines device differ (the lot named

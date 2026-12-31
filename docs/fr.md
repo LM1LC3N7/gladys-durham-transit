@@ -66,15 +66,15 @@ lignes. Ils viendront si la Région remet ce fichier à jour.
   communautaire gratuit, interrogé environ une fois par jour et par arrêt (un
   redémarrage de l’intégration redemande).
 
-Quand le serveur DRT répond par une erreur, est surchargé (HTTP 429, 5xx) ou
-ne répond pas, l’intégration le laisse tranquille une minute, puis 2, 4…
-jusqu’à 6 heures, ou plus si le serveur le demande (`Retry-After`, plafonné à
-6 heures). Cette pause survit à un redémarrage de l’intégration. Une lecture
-ratée ne change rien sur les appareils ; après 3 lectures ratées d’affilée
-(ou 5 minutes), ils affichent 999, une ligne vide et « Pas de données pour
-l’instant » dans le résumé, et la ligne d’état de l’intégration dit quand a
-lieu le prochain essai, jusqu’à la prochaine bonne lecture. Les widgets et
-les actions de scène le disent aussi.
+Quand le serveur DRT répond par une erreur, est surchargé (HTTP 429, 5xx) ou ne
+répond pas, l’intégration le laisse tranquille une minute, puis 2, 4… jusqu’à 6
+heures, ou plus si le serveur le demande (`Retry-After`, plafonné à 6 heures).
+Cette pause survit à un redémarrage de l’intégration. Une lecture ratée ne
+change rien sur les appareils ; après environ 3 minutes d’échecs (au moins 3
+lectures ratées d’affilée), ils affichent 999, une ligne vide et « Pas de
+données pour l’instant » dans le résumé, et la ligne d’état de l’intégration dit
+quand a lieu le prochain essai, jusqu’à la prochaine bonne lecture. Les widgets
+et les actions de scène le disent aussi.
 
 ## Surveiller d’autres arrêts (travail, école…)
 
