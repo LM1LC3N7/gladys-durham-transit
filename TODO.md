@@ -6,8 +6,11 @@
   passage: one run, its calls less than 10 minutes apart when the code covers
   several stops. The memory is lost at a restart. An event Gladys refuses is not
   sent again. The recorded feed (2026-12-31) numbers every call
-  (`stop_sequence`), always the same way. The `_merged_` stop ids of the table
-  answer 404 at Transitous (2026-12-31): the stop table is to be regenerated and checked.
+  (`stop_sequence`), always the same way.
+- **Stop table (2026-12-31)**: GTFS of 2026-12-21 to 2027-02-21. The numbers of the `_merged_` stop_ids
+  change with every export: `update-stops` keeps the keys of the table in place (`keepKeys`: same
+  stop_id, then name and position), one id per stop is asked (Transitous answers for both) and a departure
+  from any `<code>_merged_<n>` is one of the stop. Checked: every id asked is known at Transitous.
 - **Version 0.1.0** set by hand in package.json, the lock, the manifest and
   `docker_image` (first release; the Release workflow takes over after).
 - **Base**: gladys-mississauga-transit (published, reviewed APPROVED at lot
@@ -55,9 +58,9 @@
   "Mississauga Transit"; "DRT" only to name the network the data comes from
   (device prefix "DRT – ", texts), as riders know it.
 - **Stop codes** of two to five digits, no padding (`stopCodeDigits` unset):
-  "01695" is not 1695. The 22 `<code>_merged_<n>` stop_ids are grouped under
+  "01695" is not 1695. The `<code>_merged_<n>` stop_ids are grouped under
   their code by `update-stops` (one device, both ids, plus the bare code: the
-  real-time feed uses it, Transitous is asked with the `_merged_` ids).
+  real-time feed uses it, Transitous is asked with the first `_merged_` id).
 - **Stop names**: the double spaces of the feed are folded
   (`NETWORK.gtfs.stopName`).
 - **Headsigns**: kept as written (no `tidyHeadsign`).

@@ -88,6 +88,25 @@ test('the departures: route labels from the table, other bays and termini droppe
   );
 });
 
+test('a merged stop is read whatever the number of its ids', async () => {
+  // Transitous names the stop after the id of the period, renumbered with each GTFS.
+  const calls = stubFetch({
+    '/v5/stoptimes': stopTimesPayload(NOW, [
+      { minutes: 3, stopId: '1591_merged_94453' },
+      { minutes: 6, stopId: '1591_merged_99999' },
+      { minutes: 8, stopId: '1591' },
+      { minutes: 9, stopId: '93254_merged_94464' },
+      { minutes: 10, stopId: '93151' },
+    ]),
+  });
+  const departures = await stopTimes('1591');
+  assert.equal(calls.length, 1);
+  assert.deepEqual(
+    departures.map(({ time }) => (time - NOW / 1000) / 60),
+    [3, 6, 8],
+  );
+});
+
 test('headsigns lose the route they repeat', () => {
   assert.equal(tidyHeadsign('3 Main/To Marine Dr Station', '3'), 'Main/To Marine Dr Station');
   assert.equal(tidyHeadsign('Canada Line To YVR-Airport', 'Canada Line'), 'YVR-Airport');

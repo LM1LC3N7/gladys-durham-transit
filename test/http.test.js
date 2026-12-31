@@ -31,6 +31,7 @@ import { restoreFetch, stubFetch } from './helpers/stubFetch.js';
 import { getTripUpdates, clearRealtimeCache, RealtimeApiError } from '../src/api/realtime.js';
 import { normalizeConfig } from '../src/config.js';
 import { NETWORK } from '../src/network.js';
+import { stopByCode } from '../src/api/stops.js';
 import { clearTransitousCache, describeStop, TRANSITOUS_API_URL } from '../src/api/transitous.js';
 
 const TRIPS = NETWORK.realtime.tripUpdatesUrl;
@@ -521,8 +522,13 @@ test('a configuration saved several times during an outage is one failure, not o
   assert.equal(pausedFor(TRIPS), PAUSE_MIN_MS);
 });
 
-test('a stop known under two ids: its requests failing together are one failure', async () => {
+test('a stop known under two ids: its requests failing together are one failure', async (t) => {
   clearTransitousCache();
+  // No stop of the table is asked by two ids any more.
+  const stop = stopByCode('1591');
+  const { query } = stop;
+  t.after(() => (stop.query = query));
+  stop.query = ['1591_merged_94440', '1591_merged_94453'];
   const waiting = heldFetch();
   const read = describeStop('1591');
   await nextTurn();

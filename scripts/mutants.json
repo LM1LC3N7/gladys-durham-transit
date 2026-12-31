@@ -272,7 +272,97 @@
   {
     "name": "the calls of a loop in real time are one",
     "file": "src/api/realtime.js",
-    "from": "`${stopTime.tripId}|${stopTime.stopSequence ?? ''}`",
+    "from": "`${stopTime.tripId}|${stopTime.stopSequence}`",
     "to": "stopTime.tripId"
+  },
+  {
+    "name": "a stop is matched without its stop_id",
+    "file": "scripts/update-stops.mjs",
+    "from": "if (!stop[4].some((id) => ids.has(bareId(id)))) return false;",
+    "to": ""
+  },
+  {
+    "name": "merged ids are not the bare one",
+    "file": "scripts/update-stops.mjs",
+    "from": "replace(/_merged_\\d+$/, '')",
+    "to": "replace(/_none_$/, '')"
+  },
+  {
+    "name": "a stop is matched without its position",
+    "file": "scripts/update-stops.mjs",
+    "from": "return distanceMeters(from, to) <= limit;",
+    "to": "return true;"
+  },
+  {
+    "name": "the name does not count",
+    "file": "scripts/update-stops.mjs",
+    "from": "fold(old[1]) === fold(stop[1]) ? SAME_NAME_METERS : SAME_PLACE_METERS",
+    "to": "SAME_NAME_METERS"
+  },
+  {
+    "name": "a stop with the same name may not move",
+    "file": "scripts/update-stops.mjs",
+    "from": "fold(old[1]) === fold(stop[1]) ? SAME_NAME_METERS : SAME_PLACE_METERS",
+    "to": "SAME_PLACE_METERS"
+  },
+  {
+    "name": "a stop gone from the GTFS loses its key",
+    "file": "scripts/update-stops.mjs",
+    "from": "      table.set(key, old);\n",
+    "to": "      table.delete(key);\n"
+  },
+  {
+    "name": "a kept stop is not listed",
+    "file": "scripts/update-stops.mjs",
+    "from": "      unmatched.push(key);\n",
+    "to": ""
+  },
+  {
+    "name": "a stop with a new code is listed twice",
+    "file": "scripts/update-stops.mjs",
+    "from": "        table.delete(renamed[0][0]);\n",
+    "to": ""
+  },
+  {
+    "name": "the entry of another key is taken",
+    "file": "scripts/update-stops.mjs",
+    "from": "!keys.has(other[0]) && sameStop(old, other)",
+    "to": "sameStop(old, other)"
+  },
+  {
+    "name": "a station becomes one quay",
+    "file": "scripts/update-stops.mjs",
+    "from": "if (others.some((id) => oldIds.includes(id))) {",
+    "to": "if (false) {"
+  },
+  {
+    "name": "a quay becomes the station",
+    "file": "scripts/update-stops.mjs",
+    "from": "if (others.some((id) => oldIds.includes(id))) {",
+    "to": "if (true) {"
+  },
+  {
+    "name": "entrances are quays of the station",
+    "file": "scripts/update-stops.mjs",
+    "from": "row.parent_station === parent && ['', '0'].includes(row.location_type ?? '')",
+    "to": "row.parent_station === parent"
+  },
+  {
+    "name": "a merged stop is asked twice",
+    "file": "scripts/update-stops.mjs",
+    "from": "      : merged\n",
+    "to": "      : false\n"
+  },
+  {
+    "name": "a renumbered merged id hides the departures",
+    "file": "src/api/transitous.js",
+    "from": " && !ids.has(from.replace(/_merged_\\d+$/, ''))",
+    "to": ""
+  },
+  {
+    "name": "every stop around is the stop",
+    "file": "src/api/transitous.js",
+    "from": "if (place.stopId && !ids.has(from) &&",
+    "to": "if (false && !ids.has(from) &&"
   }
 ]

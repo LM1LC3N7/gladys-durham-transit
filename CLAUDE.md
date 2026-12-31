@@ -113,7 +113,9 @@ cards.
   1,924 rows, 1,913 stop codes of two to five digits equal to their stop_id,
   except 22 `<code>_merged_<n>` stop_ids grouped under their code (11 codes:
   1591, 1593…); the real-time feed publishes those stops under the bare code,
-  so `update-stops` adds the code to `ids` next to the two `_merged_` ids. No station rows (`location_type` 0 everywhere). Names in mixed case,
+  so `update-stops` adds the code to `ids` next to the two `_merged_` ids. The
+  numbers change with every export (2026-12-31: 13 codes, 1,914 in all): update the table with each GTFS;
+  the script keeps the keys in place. No station rows (`location_type` 0 everywhere). Names in mixed case,
   some with a double space ("Bayly @ Pickering Station"), folded.
 - **Routes**: `route_id` equals the short name ("917", "900", "N1"); PULSE
   routes are 900, 901, 915 and 916 (long name "PULSE 900").

@@ -133,7 +133,9 @@ async function stopTimesAt(id, count, ids) {
   for (const entry of Array.isArray(payload?.stopTimes) ? payload.stopTimes : []) {
     if (entry?.cancelled || entry?.tripCancelled) continue;
     const place = entry?.place ?? {};
-    if (place.stopId && !ids.has(gtfsId(place.stopId))) continue;
+    // "1591_merged_94453" is stop 1591, whatever number the table knew.
+    const from = gtfsId(place.stopId);
+    if (place.stopId && !ids.has(from) && !ids.has(from.replace(/_merged_\d+$/, ''))) continue;
     // A terminus: the trip ends here, nobody boards it.
     if (place.pickupType === 'NOT_ALLOWED') continue;
     const at = Date.parse(place.departure ?? place.arrival);

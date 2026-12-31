@@ -12,6 +12,10 @@ the notes of the version's GitHub Release.
 
 ### Fixed
 
+- 14 stops that DRT numbers anew inside each timetable (Kingston at Salem, Harwood and Westney,
+  Simcoe at Windfields Farm, Thickson…): their lines and directions were not found any more. The stop list
+  is up to date (DRT timetable until 2027-02-21), with one more stop (94437). Every stop keeps its number:
+  your devices stay as they are.
 - Requests that fail together count as one failure (configuration saves during an outage):
   each one doubled the pause of the source, up to 6 hours without data after a
   short outage. A good answer already on its way does not lift the pause any
