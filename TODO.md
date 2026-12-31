@@ -112,3 +112,5 @@
 Next patch: status credit uses the straight apostrophe of the licence text (Durham's).
 
 Next patch: scripts/update-stops.mjs sameStop keeps a dead stop_id when code, name and place are the same but the id changed
+
+Next patch: say in the docs (EN, FR) that after an outage a threshold may start late, and advise {{minutes}} in the message
