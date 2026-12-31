@@ -105,3 +105,5 @@
 ## Next patch
 
 Next patch: status credit uses the straight apostrophe of the licence text (Durham's).
+
+Next patch: scripts/update-stops.mjs sameStop keeps a dead stop_id when code, name and place are the same but the id changed
