@@ -10,6 +10,15 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- The lines and directions given with a stop, by the stop search and in the suggestions, could be missing
+  or incomplete next to a busy stop, for instance at 94263 (Bayly Eastbound @ Harwood): Transitous also
+  answered for the stops around it, whose departures filled the list. Only the stop itself is asked now.
+  The departure times of your devices come from the real time and do not change; the number of requests
+  does not either. The 13 stops that change number with the timetable (1593, 2236…) are still asked with
+  their neighbours.
+
 ## [0.1.3] - 2026-12-31
 
 ### Fixed
